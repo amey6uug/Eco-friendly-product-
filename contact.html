@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — TerraBloom</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* CONTACT HERO */
+.contact-hero{padding:160px 60px 100px;background:linear-gradient(160deg,#0d1f0d,#162816 35%,#1e3a1e 65%,#2D4A2D 100%);text-align:center;position:relative;overflow:hidden}
+.contact-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,7vw,96px);font-weight:300;color:var(--cream);line-height:.92;position:relative;z-index:1}
+.contact-hero h1 em{font-style:italic;color:var(--clay)}
+.contact-hero p{font-size:12px;letter-spacing:2px;color:rgba(245,237,216,.85);margin-top:22px;max-width:480px;margin-left:auto;margin-right:auto;line-height:2;position:relative;z-index:1}
+.contact-hero::before{content:'REACH OUT';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:240px;font-weight:300;color:rgba(122,158,126,.05);white-space:nowrap;pointer-events:none}
+
+/* CONTACT SECTION */
+#contact-main{padding:120px 60px;background:var(--ivory)}
+.contact-container{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+
+/* CONTACT FORM */
+.contact-form{background:var(--linen);padding:56px 48px;border-radius:6px;box-shadow:0 10px 50px rgba(45,74,45,.08)}
+.form-head{margin-bottom:42px}
+.form-head h2{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;color:var(--deep);margin-bottom:12px}
+.form-head p{font-size:12px;line-height:2;color:#8a7a6a}
+.form-group{margin-bottom:24px}
+.form-label{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);margin-bottom:8px;font-weight:400}
+.form-input{width:100%;padding:13px 16px;border:1px solid rgba(122,158,126,.3);background:transparent;font-family:'Josefin Sans';font-size:12px;color:var(--deep);transition:border-color .3s,background .3s;outline:none;border-radius:3px}
+.form-input:focus{border-color:var(--sage);background:rgba(122,158,126,.06)}
+.form-input::placeholder{color:#bbb}
+.form-textarea{width:100%;min-height:140px;padding:13px 16px;border:1px solid rgba(122,158,126,.3);background:transparent;font-family:'Josefin Sans';font-size:12px;color:var(--deep);resize:vertical;transition:border-color .3s,background .3s;outline:none;border-radius:3px}
+.form-textarea:focus{border-color:var(--sage);background:rgba(122,158,126,.06)}
+.form-textarea::placeholder{color:#bbb}
+.form-group-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-submit{width:100%;padding:16px;background:var(--moss);color:var(--cream);border:none;font-family:'Josefin Sans';font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;border-radius:3px;margin-top:16px}
+.form-submit::before{content:'';position:absolute;inset:0;background:var(--deep);transform:translateX(-101%);transition:transform .4s}
+.form-submit:hover::before{transform:translateX(0)}
+.form-submit>span{position:relative;z-index:1}
+
+/* CONTACT INFO */
+.contact-info{display:flex;flex-direction:column;gap:48px}
+.info-block h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--deep);margin-bottom:16px}
+.info-block p{font-size:12px;line-height:2.2;color:#5a4a3a;margin-bottom:12px}
+.info-block a{color:var(--moss);text-decoration:none;transition:color .3s;font-weight:400}
+.info-block a:hover{color:var(--sage)}
+
+.info-block.hours{background:var(--linen);padding:32px 28px;border-radius:6px}
+.info-block.hours h3{margin-bottom:20px}
+.hours-list{list-style:none}
+.hours-list li{display:flex;justify-content:space-between;padding:10px 0;font-size:11px;line-height:1.8;border-bottom:1px solid rgba(122,158,126,.1);color:#6a5a4a}
+.hours-list li:last-child{border-bottom:none}
+.hours-label{font-weight:500;color:var(--moss)}
+
+/* SOCIAL LINKS */
+.social-links{display:flex;gap:16px;margin-top:24px}
+.social-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(122,158,126,.4);background:transparent;color:var(--moss);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;text-decoration:none}
+.social-btn:hover{background:var(--moss);color:var(--cream);border-color:var(--moss);transform:translateY(-3px)}
+
+/* MAP SECTION */
+#contact-map{padding:100px 60px;background:var(--deep)}
+.map-container{max-width:1380px;margin:0 auto}
+.map-head{text-align:center;margin-bottom:56px}
+.map-head h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,62px);font-weight:300;color:var(--cream);line-height:1.05;margin-bottom:14px}
+.map-head h2 em{color:var(--clay);font-style:italic}
+.map-head p{font-size:12px;letter-spacing:2px;color:rgba(245,237,216,.65);max-width:520px;margin:0 auto;line-height:2}
+.map-frame{width:100%;height:450px;border-radius:6px;overflow:hidden;box-shadow:0 20px 80px rgba(0,0,0,.3)}
+.map-frame iframe{width:100%;height:100%;border:none}
+
+/* FAQ SECTION */
+#faq{padding:120px 60px;background:var(--ivory)}
+.faq-container{max-width:1000px;margin:0 auto}
+.faq-head{text-align:center;margin-bottom:60px}
+.faq-head h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,56px);font-weight:300;color:var(--deep);margin-bottom:14px}
+.faq-head h2 em{color:var(--sage);font-style:italic}
+.faq-list{display:flex;flex-direction:column;gap:0;border:1px solid rgba(122,158,126,.18)}
+.faq-item{border-bottom:1px solid rgba(122,158,126,.18);cursor:pointer;transition:background .3s}
+.faq-item:last-child{border-bottom:none}
+.faq-item.active{background:var(--linen)}
+.faq-question{display:flex;justify-content:space-between;align-items:center;padding:24px 32px;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;color:var(--deep);user-select:none}
+.faq-toggle{font-size:24px;color:var(--sage);transition:transform .3s}
+.faq-item.active .faq-toggle{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease;background:var(--linen)}
+.faq-item.active .faq-answer{max-height:300px}
+.faq-answer-content{padding:0 32px;font-size:12px;line-height:2.2;color:#5a4a3a;padding-bottom:24px}
+
+/* RESPONSE MESSAGE */
+.form-response{display:none;padding:18px 24px;margin-bottom:24px;border-radius:3px;font-size:11px;letter-spacing:1px;text-align:center}
+.form-response.success{background:rgba(106,176,126,.15);color:var(--moss);border:1px solid rgba(106,176,126,.3)}
+.form-response.error{background:rgba(220,100,100,.15);color:#c85a5a;border:1px solid rgba(220,100,100,.3)}
+
+@media(max-width:800px) {
+  #contact-main{padding:80px 22px;grid-template-columns:1fr;gap:60px}
+  .contact-form{padding:36px 24px}
+  .contact-info{gap:36px}
+  #contact-map{padding:80px 22px}
+  .map-frame{height:300px}
+  #faq{padding:80px 22px}
+  .faq-question{padding:18px 20px;font-size:16px}
+  .faq-answer-content{padding:0 20px;padding-bottom:18px}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div id="cring"></div>
+<div class="toast" id="toast"><span>🌿</span><span id="toast-msg"></span></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">Terra<em>Bloom</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="openCart()">
+      <span>🛒 Cart</span>
+      <div class="cart-count" id="cc1">0</div>
+    </button>
+  </div>
+</nav>
+
+<!-- CONTACT HERO -->
+<div class="contact-hero">
+  <h1>Get in <em>Touch</em></h1>
+  <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+</div>
+
+<!-- CONTACT MAIN SECTION -->
+<section id="contact-main">
+  <div class="contact-container">
+    <!-- CONTACT FORM -->
+    <div>
+      <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-head">
+          <h2>Send us a Message</h2>
+          <p>Fill out the form below and we'll get back to you within 24 hours.</p>
+        </div>
+        
+        <div class="form-response" id="formResponse"></div>
+
+        <div class="form-group-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" name="firstName" placeholder="Your first name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" name="lastName" placeholder="Your last name" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" name="email" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input type="text" class="form-input" name="subject" placeholder="What is this about?" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" name="message" placeholder="Tell us more about your inquiry..." required></textarea>
+        </div>
+
+        <button type="submit" class="form-submit">
+          <span>Send Message</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- CONTACT INFO -->
+    <div class="contact-info">
+      <div class="info-block">
+        <h3>🌍 Visit Us</h3>
+        <p>TerrablBloom Studio<br>123 Sustainability Lane<br>Green Valley, CA 94304<br>United States</p>
+      </div>
+
+      <div class="info-block">
+        <h3>📧 Get in Touch</h3>
+        <p><strong>Email:</strong><br><a href="mailto:hello@terrabloom.com">hello@terrabloom.com</a></p>
+        <p><strong>Support:</strong><br><a href="mailto:support@terrabloom.com">support@terrabloom.com</a></p>
+        <p><strong>Phone:</strong><br><a href="tel:+14155551234">(415) 555-1234</a></p>
+      </div>
+
+      <div class="info-block hours">
+        <h3>⏰ Business Hours</h3>
+        <ul class="hours-list">
+          <li><span class="hours-label">Monday — Friday</span> <span>9:00 AM — 6:00 PM PST</span></li>
+          <li><span class="hours-label">Saturday</span> <span>10:00 AM — 5:00 PM PST</span></li>
+          <li><span class="hours-label">Sunday</span> <span>Closed</span></li>
+          <li><span class="hours-label">Holidays</span> <span>Closed</span></li>
+        </ul>
+      </div>
+
+      <div class="info-block">
+        <h3>🌱 Follow Us</h3>
+        <p>Connect with us on social media for updates on new products and sustainability tips.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn" title="Instagram">📱</a>
+          <a href="#" class="social-btn" title="Facebook">f</a>
+          <a href="#" class="social-btn" title="Pinterest">📌</a>
+          <a href="#" class="social-btn" title="TikTok">♬</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section id="contact-map">
+  <div class="map-container">
+    <div class="map-head">
+      <h2>Find <em>Us</em></h2>
+      <p>Visit our physical studio to experience our products and meet our team in person.</p>
+    </div>
+    <div class="map-frame">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3172.5832270215433!2d-122.41941592346925!3d37.77492917179205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064b1e7e8ff%3A0x1234567890abcdef!2s123%20Sustainability%20Lane%2C%20San%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section id="faq">
+  <div class="faq-container">
+    <div class="faq-head">
+      <h2>Frequently Asked <em>Questions</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What is your return policy?</span>
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">We offer a 30-day money-back guarantee on all products. If you're not completely satisfied with your purchase, simply return it in its original condition for a full refund, no questions asked.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How long does shipping take?</span>
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">We typically ship within 2-3 business days. Standard shipping takes 5-7 business days, while express shipping takes 2-3 business days. All orders are tracked and we provide tracking numbers via email.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you ship internationally?</span>
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">Yes, we ship to over 150 countries worldwide. International shipping rates vary by location. You'll see the exact shipping cost at checkout based on your destination.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Are your products vegan and cruelty-free?</span>
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">Most of our products are vegan and cruelty-free. Each product page clearly indicates if it's vegan. We partner only with suppliers who share our commitment to ethical and sustainable practices.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What is your carbon-neutral shipping?</span>
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">We offset 100% of our shipping emissions through certified carbon offset programs. We've partnered with organizations that invest in renewable energy and reforestation projects to offset the carbon footprint of every shipment.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How can I track my order?</span>
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">You'll receive a tracking number via email as soon as your order ships. You can use this number to track your package on the carrier's website. You can also log into your account to view all orders and tracking information.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART OVERLAY & SIDEBAR (shared) -->
+<div class="cart-ov" id="cartOv" onclick="closeCart(event)"></div>
+<div class="cart-sb" id="cartSb">
+  <div class="cart-hd">
+    <h3>Your Cart</h3>
+    <button class="cx-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-list" id="cartList"></div>
+  <div class="cart-ft">
+    <div class="cart-total-row">
+      <span>Subtotal</span>
+      <strong id="cartSubtotal">₹0</strong>
+    </div>
+    <button class="ck-btn" onclick="goCheckout()"><span>Proceed to Checkout</span></button>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL (shared) -->
+<div class="pay-ov" id="payOv" onclick="closePay(event)">
+  <div class="pay-box" onclick="event.stopPropagation()">
+    <div class="pay-top">
+      <h3>Complete Your Order</h3>
+      <p>Secure payment • 30-day returns • Fast shipping</p>
+    </div>
+    <div id="paySteps"></div>
+    <div class="pay-body" id="payBody"></div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL (shared) -->
+<div class="det-ov" id="detOv" onclick="closeDet(event)">
+  <div class="det-box" id="detBox" onclick="event.stopPropagation()">
+    <button class="close-det" onclick="closeDet()">✕</button>
+    <div class="det-img-wrap" id="detImgWrap">
+      <img id="detImg" src="" alt="">
+      <div class="det-svg-fb" id="detSvgFb"></div>
+    </div>
+    <div class="det-info" id="detInfo"></div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="main.js"></script>
+<script>
+// Toggle FAQ items
+function toggleFaq(element) {
+  const faqItem = element.closest('.faq-item');
+  const isActive = faqItem.classList.contains('active');
+  
+  // Close all other items
+  document.querySelectorAll('.faq-item.active').forEach(item => {
+    if(item !== faqItem) item.classList.remove('active');
+  });
+  
+  // Toggle current item
+  if(isActive) {
+    faqItem.classList.remove('active');
+  } else {
+    faqItem.classList.add('active');
+  }
+}
+
+// Handle contact form submission
+function handleSubmit(event) {
+  event.preventDefault();
+  
+  const form = event.target;
+  const response = document.getElementById('formResponse');
+  
+  // Get form data
+  const firstName = form.querySelector('[name="firstName"]').value;
+  const lastName = form.querySelector('[name="lastName"]').value;
+  const email = form.querySelector('[name="email"]').value;
+  const subject = form.querySelector('[name="subject"]').value;
+  const message = form.querySelector('[name="message"]').value;
+  
+  // Simulate form submission (in production, this would send to a server)
+  console.log({firstName, lastName, email, subject, message});
+  
+  // Show success message
+  response.textContent = '✓ Thank you! We\'ve received your message and will get back to you within 24 hours.';
+  response.className = 'form-response success';
+  response.style.display = 'block';
+  
+  // Reset form
+  form.reset();
+  
+  // Hide message after 5 seconds
+  setTimeout(() => {
+    response.style.display = 'none';
+  }, 5000);
+}
+
+// Initialize cart count on page load
+window.addEventListener('DOMContentLoaded', () => {
+  updateCartCount();
+});
+</script>
+</body>
+</html>

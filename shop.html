@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — TerraBloom</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* SHOP PAGE HERO */
+.shop-hero{padding:160px 60px 80px;background:linear-gradient(160deg,#0d1f0d,#162816 40%,#1e3a1e 70%,#2D4A2D);text-align:center;position:relative;overflow:hidden}
+.shop-hero::before{content:'SHOP';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:280px;font-weight:300;color:rgba(122,158,126,.05);white-space:nowrap;pointer-events:none}
+.shop-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,8vw,96px);font-weight:300;color:var(--cream);line-height:.92;position:relative;z-index:1}
+.shop-hero h1 em{font-style:italic;color:var(--clay)}
+.shop-hero p{font-size:11px;letter-spacing:2px;color:rgba(245,237,216,.85);margin-top:20px;position:relative;z-index:1;line-height:2}
+
+/* SHOP CONTROLS */
+.shop-controls{background:var(--ivory);border-bottom:1px solid rgba(122,158,126,.18);padding:24px 60px;position:sticky;top:72px;z-index:900}
+.controls-inner{max-width:1380px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.filter-tabs{display:flex;gap:4px;border:1px solid rgba(122,158,126,.28);padding:4px}
+.ftab{padding:9px 20px;border:none;background:none;font-family:'Josefin Sans';font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#8a7a6a;cursor:none;transition:all .3s}
+.ftab.active{background:var(--moss);color:var(--cream)}
+.search-box{display:flex;align-items:center;gap:10px;border:1px solid rgba(122,158,126,.3);padding:10px 16px;background:transparent}
+.search-box input{border:none;background:none;outline:none;font-family:'Josefin Sans';font-size:11px;color:var(--bark);width:180px;letter-spacing:1px}
+.search-box input::placeholder{color:#bbb}
+.sort-sel{border:1px solid rgba(122,158,126,.3);padding:10px 14px;background:transparent;font-family:'Josefin Sans';font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--bark);outline:none;cursor:none}
+.results-count{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#8a7a6a}
+
+/* PRODUCT GRID */
+.shop-body{padding:60px;background:var(--linen);min-height:60vh}
+.pgrid-shop{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+.no-results{text-align:center;padding:80px 20px;color:#8a7a6a}
+.no-results p:first-child{font-size:40px;margin-bottom:16px}
+
+/* QUICK VIEW / DETAIL MODAL styles already in style.css */
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div id="cring"></div>
+<div class="toast" id="toast"><span>🌿</span><span id="toast-msg"></span></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">Terra<em>Bloom</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html" class="active">Shop</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="openCart()">
+      <span>🛒 Cart</span>
+      <div class="cart-count" id="cc1">0</div>
+    </button>
+  </div>
+</nav>
+
+<!-- SHOP HERO -->
+<div class="shop-hero">
+  <h1>The Full<br><em>Collection</em></h1>
+  <p>17 products · Ethically crafted · 100% sustainable · Shipped carbon-neutral</p>
+</div>
+
+<!-- CONTROLS -->
+<div class="shop-controls">
+  <div class="controls-inner">
+    <div class="filter-tabs">
+      <button class="ftab active" onclick="filterP('all',this)">All (17)</button>
+      <button class="ftab" onclick="filterP('home',this)">Home</button>
+      <button class="ftab" onclick="filterP('body',this)">Body</button>
+      <button class="ftab" onclick="filterP('lifestyle',this)">Lifestyle</button>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="search-box">
+        <span style="font-size:14px;opacity:.5">🔍</span>
+        <input type="text" placeholder="Search products..." id="search-inp" oninput="applyFilters()">
+      </div>
+      <select class="sort-sel" id="sort-sel" onchange="applyFilters()">
+        <option value="default">Sort: Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="reviews">Most Reviewed</option>
+      </select>
+    </div>
+    <div class="results-count" id="res-count">Showing 17 products</div>
+  </div>
+</div>
+
+<!-- GRID -->
+<div class="shop-body">
+  <div class="pgrid-shop" id="shop-grid"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>Terra<em>Bloom</em></h3><p>Crafting the future of sustainable luxury. Every product is a promise to the earth.</p></div>
+    <div class="fcol"><h4>Shop</h4><ul><li><a href="shop.html">All Products</a></li><li><a href="shop.html?cat=home">Home</a></li><li><a href="shop.html?cat=body">Body Care</a></li><li><a href="shop.html?cat=lifestyle">Lifestyle</a></li></ul></div>
+    <div class="fcol"><h4>Company</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="about.html#impact">Impact</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Wholesale</a></li></ul></div>
+    <div class="fcol"><h4>Support</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li><li><a href="#">Track Order</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 TerraBloom. Certified B-Corp. Carbon Positive.</p><p>🌿 1% for reforestation</p></div>
+</footer>
+
+<!-- CART -->
+<div class="cart-ov" id="cart-ov" onclick="closeCart()"></div>
+<div class="cart-sb" id="cart-sb">
+  <div class="cart-hd"><h3>Your Cart 🌿</h3><button class="cx-btn" onclick="closeCart()">✕</button></div>
+  <div class="cart-list" id="cart-list"></div>
+  <div class="cart-ft" id="cart-ft" style="display:none">
+    <div class="cart-total-row"><span>Total</span><strong id="cart-total-val">₹0</strong></div>
+    <button class="ck-btn" onclick="window.location.href='checkout.html'"><span>Checkout →</span></button>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="det-ov" id="det-ov">
+  <div class="det-box">
+    <div class="det-img-wrap" id="det-img-wrap">
+      <button class="close-det" onclick="closeDet()">✕</button>
+      <img id="det-photo" src="" alt="">
+      <div class="det-svg-fb" id="det-svgfb"></div>
+    </div>
+    <div class="det-info">
+      <div class="pcat" id="d-cat"></div>
+      <h2 id="d-name"></h2>
+      <div class="prating" id="d-rating"></div>
+      <div class="det-desc" id="d-desc"></div>
+      <div id="d-feats"></div>
+      <div class="det-pr-row">
+        <div class="det-pr" id="d-price"></div>
+        <button class="atc" id="d-atc" style="padding:13px 24px"><span>Add to Cart</span></button>
+      </div>
+      <a id="d-fulllink" href="#" style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);text-decoration:none;margin-top:10px;display:inline-block">View Full Details →</a>
+    </div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script>
+let activeCat = 'all';
+
+// Read URL param
+const urlParams = new URLSearchParams(window.location.search);
+const initCat = urlParams.get('cat') || 'all';
+
+function filterP(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else {
+    document.querySelectorAll('.ftab').forEach(t => {
+      if ((cat === 'all' && t.textContent.includes('All')) ||
+          t.textContent.toLowerCase().includes(cat)) t.classList.add('active');
+    });
+  }
+  applyFilters();
+}
+
+function applyFilters() {
+  const search = document.getElementById('search-inp').value.toLowerCase();
+  const sort = document.getElementById('sort-sel').value;
+  let list = activeCat === 'all' ? [...PRODUCTS] : PRODUCTS.filter(p => p.cat === activeCat);
+  if (search) list = list.filter(p => p.name.toLowerCase().includes(search) || p.desc.toLowerCase().includes(search) || p.catLabel.toLowerCase().includes(search));
+  if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+  else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+  else if (sort === 'rating') list.sort((a, b) => b.stars - a.stars);
+  else if (sort === 'reviews') list.sort((a, b) => b.reviews - a.reviews);
+  renderGrid(list);
+}
+
+function renderGrid(list) {
+  const grid = document.getElementById('shop-grid');
+  document.getElementById('res-count').textContent = `Showing ${list.length} product${list.length !== 1 ? 's' : ''}`;
+  if (!list.length) {
+    grid.innerHTML = `<div class="no-results" style="grid-column:1/-1"><p>🔍</p><p style="font-size:14px;margin-bottom:10px">No products found</p><p style="font-size:11px;color:#aaa">Try a different search or category</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map((p, i) => `
+    <div class="pcard rv d${(i%4)+1}">
+      <div class="pbadge">${p.badge}</div>
+      <button class="wish" onclick="toggleWish(this,event)">♡</button>
+      <div class="pimg">
+        <img class="real-photo" src="${p.img}" alt="${p.name}" loading="lazy"
+          onerror="this.remove();document.getElementById('so${p.id}').classList.add('force-on')">
+        <div class="svg-ov" id="so${p.id}">
+          <div class="svg3d" style="animation-delay:${i*0.4}s">${p.svg}</div>
+        </div>
+        <button class="qview-btn" onclick="openDet(${p.id})">Quick View →</button>
+      </div>
+      <div class="pinfo">
+        <div class="pcat">${p.catLabel}</div>
+        <div class="pname">${p.name}</div>
+        <div class="prating">${'★'.repeat(Math.floor(p.stars))}${p.stars%1?'½':''}<span style="color:#bbb;font-size:9px;margin-left:4px">(${p.reviews})</span></div>
+        <div class="pdesc">${p.desc}</div>
+        <div class="pfoot">
+          <div class="pprice"><sup>₹</sup>${p.price.toLocaleString()}</div>
+          <button class="atc" onclick="doAdd(event,'${p.short}',${p.price},'${p.emoji}','${p.img}')"><span>Add to Cart</span></button>
+        </div>
+      </div>
+    </div>`).join('');
+  const obs2 = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); }), { threshold: .08 });
+  document.querySelectorAll('.rv').forEach(r => obs2.observe(r));
+}
+
+function doAdd(e, name, price, emoji, img) {
+  e.stopPropagation();
+  addToCart(name, price, emoji, img);
+  const btn = e.target.closest('.atc'); if (btn) { btn.classList.add('added'); setTimeout(() => btn.classList.remove('added'), 1700); }
+}
+
+function toggleWish(btn, e) { e.stopPropagation(); btn.classList.toggle('loved'); btn.textContent = btn.classList.contains('loved') ? '♥' : '♡'; }
+
+function openDet(id) {
+  const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+  document.getElementById('d-cat').textContent = p.catLabel;
+  document.getElementById('d-name').textContent = p.name;
+  document.getElementById('d-rating').innerHTML = '★'.repeat(Math.floor(p.stars)) + (p.stars % 1 ? '½' : '') + ` <span style="color:#bbb;font-size:9px;margin-left:4px">(${p.reviews} reviews)</span>`;
+  document.getElementById('d-desc').textContent = p.longDesc;
+  document.getElementById('d-feats').innerHTML = p.feats.map(f => `<div class="det-feat">${f}</div>`).join('');
+  document.getElementById('d-price').innerHTML = `<sup>₹</sup>${p.price.toLocaleString()}`;
+  document.getElementById('d-fulllink').href = `product.html?id=${p.id}`;
+  const ph = document.getElementById('det-photo'), fb = document.getElementById('det-svgfb');
+  ph.style.display = 'block'; fb.style.display = 'none';
+  ph.src = p.img;
+  ph.onerror = function () { this.style.display = 'none'; fb.style.display = 'flex'; fb.innerHTML = `<div style="animation:float3d 4s ease-in-out infinite">${p.svg}</div>`; };
+  document.getElementById('d-atc').onclick = () => { addToCart(p.short, p.price, p.emoji, p.img); closeDet(); };
+  document.getElementById('det-ov').classList.add('open');
+}
+function closeDet() { document.getElementById('det-ov').classList.remove('open'); }
+document.getElementById('det-ov').addEventListener('click', function (e) { if (e.target === this) closeDet(); });
+
+// INIT
+initCursor();
+updateCartBadges();
+window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('scrolled', scrollY > 60));
+const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); }), { threshold: .08 });
+document.querySelectorAll('.rv').forEach(r => obs.observe(r));
+
+// Start with URL param category
+if (initCat !== 'all') {
+  filterP(initCat, null);
+} else {
+  applyFilters();
+}
+</script>
+</body>
+</html>

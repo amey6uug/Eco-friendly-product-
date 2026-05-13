@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — TerraBloom</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.ck-hero{padding:140px 60px 60px;background:linear-gradient(160deg,#0d1f0d,#1a3018 50%,#2d4a2d);text-align:center}
+.ck-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,7vw,86px);font-weight:300;color:var(--cream);line-height:.92}
+.ck-hero h1 em{font-style:italic;color:var(--clay)}
+.ck-hero p{font-size:10px;color:rgba(245,237,216,.85);margin-top:16px;letter-spacing:2px}
+
+.ck-body{max-width:1200px;margin:60px auto;padding:0 60px;display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:start}
+
+/* LEFT: FORM */
+.ck-form{background:var(--ivory);border:1px solid rgba(122,158,126,.18);padding:0}
+.ck-form-section{padding:36px 40px;border-bottom:1px solid rgba(122,158,126,.12)}
+.ck-form-section:last-child{border-bottom:none}
+.ck-section-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--deep);margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.ck-section-num{width:28px;height:28px;border-radius:50%;background:var(--moss);color:var(--cream);font-size:11px;display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans';flex-shrink:0}
+
+.fg{margin-bottom:20px}
+.fl{display:block;font-size:8.5px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);margin-bottom:7px}
+.fi{width:100%;padding:13px 15px;border:1px solid rgba(122,158,126,.28);background:transparent;color:var(--deep);font-family:'Josefin Sans';font-size:12px;transition:border-color .3s;outline:none}
+.fi:focus{border-color:var(--sage)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+
+/* Payment methods */
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.pm-opt{border:1px solid rgba(122,158,126,.22);padding:16px;display:flex;align-items:center;gap:12px;cursor:none;transition:all .3s;background:transparent}
+.pm-opt:hover{border-color:rgba(122,158,126,.5);background:rgba(122,158,126,.04)}
+.pm-opt.sel{border-color:var(--sage);background:rgba(122,158,126,.08)}
+.pm-opt input{accent-color:var(--moss);cursor:none}
+.pm-opt label{font-size:11px;letter-spacing:1px;color:var(--bark);cursor:none;display:flex;align-items:center;gap:8px}
+
+/* Card form */
+#card-form{margin-top:22px;padding-top:22px;border-top:1px solid rgba(122,158,126,.14)}
+.card-networks{display:flex;gap:8px;margin-top:12px}
+.cn{background:var(--linen);border:1px solid rgba(122,158,126,.15);padding:5px 10px;font-size:9px;color:#8a7a6a;border-radius:2px;font-family:'Josefin Sans';letter-spacing:1px}
+
+/* UPI form */
+#upi-form{margin-top:22px;padding-top:22px;border-top:1px solid rgba(122,158,126,.14)}
+
+/* PLACE ORDER */
+.place-order-btn{width:100%;padding:20px;background:linear-gradient(135deg,var(--moss),var(--deep));color:var(--cream);border:none;font-family:'Josefin Sans';font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:none;transition:all .3s;position:relative;overflow:hidden;margin-top:4px}
+.place-order-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--sage),var(--moss));opacity:0;transition:opacity .3s}
+.place-order-btn:hover::before{opacity:1}
+.place-order-btn>span{position:relative;z-index:1}
+.sec-note{text-align:center;margin-top:14px;font-size:9px;color:#aaa;letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* RIGHT: ORDER SUMMARY */
+.ck-summary{background:var(--ivory);border:1px solid rgba(122,158,126,.18);position:sticky;top:120px}
+.ck-sum-head{padding:28px 32px;border-bottom:1px solid rgba(122,158,126,.12);font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--deep)}
+.ck-items{padding:24px 32px;max-height:380px;overflow-y:auto;border-bottom:1px solid rgba(122,158,126,.12)}
+.ck-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(122,158,126,.08)}
+.ck-item:last-child{border-bottom:none}
+.ck-item-thumb{width:64px;height:64px;background:var(--linen);overflow:hidden;flex-shrink:0}
+.ck-item-thumb img{width:100%;height:100%;object-fit:cover}
+.ck-item-info{flex:1}
+.ck-item-name{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--deep);margin-bottom:3px}
+.ck-item-qty{font-size:10px;color:#8a7a6a}
+.ck-item-price{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--earth);text-align:right;white-space:nowrap}
+
+.ck-totals{padding:24px 32px}
+.ck-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:11px}
+.ck-row span:first-child{color:#8a7a6a;letter-spacing:1px}
+.ck-row span:last-child{color:var(--bark)}
+.ck-total-row{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid rgba(122,158,126,.2);margin-top:6px}
+.ck-total-row span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8a7a6a}
+.ck-total-row strong{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--deep)}
+.eco-note{margin:16px 32px;padding:16px;background:rgba(122,158,126,.08);border:1px solid rgba(122,158,126,.2);font-size:10px;color:var(--sage);line-height:2}
+
+/* SUCCESS */
+.success-screen{display:none;position:fixed;inset:0;background:rgba(26,46,26,.96);z-index:5000;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:24px}
+.success-screen.open{display:flex}
+.success-icon{font-size:80px;animation:bounce 1s ease infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-20px)}}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:300;color:var(--cream)}
+.success-sub{font-size:12px;letter-spacing:2px;color:rgba(245,237,216,.55);max-width:400px;line-height:2}
+
+@media(max-width:900px){.ck-body{grid-template-columns:1fr;padding:0 22px}.ck-summary{position:static}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div id="cring"></div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">Terra<em>Bloom</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="window.history.back()"><span>← Back to Cart</span></button>
+  </div>
+</nav>
+
+<div class="ck-hero">
+  <h1>Secure <em>Checkout</em></h1>
+  <p>🔒 Encrypted · Eco-conscious packaging · Carbon-neutral delivery</p>
+</div>
+
+<div class="ck-body">
+  <!-- FORM -->
+  <div class="ck-form">
+    <!-- Step 1: Delivery -->
+    <div class="ck-form-section">
+      <div class="ck-section-title"><div class="ck-section-num">1</div> Delivery Details</div>
+      <div class="f2">
+        <div class="fg"><label class="fl">First Name</label><input type="text" class="fi" placeholder="Arjun" id="fname"></div>
+        <div class="fg"><label class="fl">Last Name</label><input type="text" class="fi" placeholder="Sharma" id="lname"></div>
+      </div>
+      <div class="f2">
+        <div class="fg"><label class="fl">Email Address</label><input type="email" class="fi" placeholder="arjun@example.com" id="email"></div>
+        <div class="fg"><label class="fl">Phone Number</label><input type="tel" class="fi" placeholder="+91 98765 43210" id="phone"></div>
+      </div>
+      <div class="fg"><label class="fl">Street Address</label><input type="text" class="fi" placeholder="House no, Street name, Area" id="addr"></div>
+      <div class="f3">
+        <div class="fg"><label class="fl">City</label><input type="text" class="fi" placeholder="Bangalore" id="city"></div>
+        <div class="fg"><label class="fl">State</label><input type="text" class="fi" placeholder="Karnataka" id="state"></div>
+        <div class="fg"><label class="fl">Pincode</label><input type="text" class="fi" placeholder="560001" id="pin" maxlength="6"></div>
+      </div>
+    </div>
+
+    <!-- Step 2: Payment -->
+    <div class="ck-form-section">
+      <div class="ck-section-title"><div class="ck-section-num">2</div> Payment Method</div>
+      <div class="pm-grid">
+        <div class="pm-opt sel" onclick="selPM(this,'card')">
+          <input type="radio" name="pm" checked id="r-card">
+          <label for="r-card">💳 Credit / Debit Card</label>
+        </div>
+        <div class="pm-opt" onclick="selPM(this,'upi')">
+          <input type="radio" name="pm" id="r-upi">
+          <label for="r-upi">📱 UPI Payment</label>
+        </div>
+        <div class="pm-opt" onclick="selPM(this,'nb')">
+          <input type="radio" name="pm" id="r-nb">
+          <label for="r-nb">🏦 Net Banking</label>
+        </div>
+        <div class="pm-opt" onclick="selPM(this,'cod')">
+          <input type="radio" name="pm" id="r-cod">
+          <label for="r-cod">📦 Cash on Delivery</label>
+        </div>
+      </div>
+
+      <!-- Card form -->
+      <div id="card-form">
+        <div class="fg" style="margin-top:20px"><label class="fl">Card Number</label><input type="text" class="fi" placeholder="1234  5678  9012  3456" maxlength="19" oninput="fmtCard(this)" id="cardnum"></div>
+        <div class="f3">
+          <div class="fg"><label class="fl">Cardholder Name</label><input type="text" class="fi" placeholder="ARJUN SHARMA" id="chname"></div>
+          <div class="fg"><label class="fl">Expiry Date</label><input type="text" class="fi" placeholder="MM / YY" maxlength="7"></div>
+          <div class="fg"><label class="fl">CVV</label><input type="text" class="fi" placeholder="•••" maxlength="3" type="password"></div>
+        </div>
+        <div class="card-networks"><div class="cn">VISA</div><div class="cn">MC</div><div class="cn">AMEX</div><div class="cn">RuPay</div><div class="cn">Maestro</div></div>
+      </div>
+
+      <!-- UPI form -->
+      <div id="upi-form" style="display:none">
+        <div class="fg" style="margin-top:20px"><label class="fl">UPI ID</label><input type="text" class="fi" placeholder="yourname@upi" id="upiid"></div>
+        <p style="font-size:10px;color:#8a7a6a;margin-top:8px;letter-spacing:1px">Enter your UPI ID and we'll send a payment request to your UPI app</p>
+      </div>
+
+      <!-- Net banking -->
+      <div id="nb-form" style="display:none;margin-top:20px">
+        <div class="fg"><label class="fl">Select Bank</label>
+          <select class="fi" style="cursor:none">
+            <option>State Bank of India</option>
+            <option>HDFC Bank</option>
+            <option>ICICI Bank</option>
+            <option>Axis Bank</option>
+            <option>Kotak Mahindra Bank</option>
+            <option>Yes Bank</option>
+            <option>Punjab National Bank</option>
+            <option>Bank of Baroda</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- COD note -->
+      <div id="cod-note" style="display:none;margin-top:22px;padding:16px;background:rgba(122,158,126,.08);border:1px solid rgba(122,158,126,.2);font-size:11px;color:#6a5a4a;line-height:2">
+        💚 Cash on Delivery available for orders under ₹10,000.<br>
+        Our delivery partner will collect payment when your eco-package arrives.
+      </div>
+    </div>
+
+    <!-- Place Order -->
+    <div class="ck-form-section">
+      <button class="place-order-btn" onclick="placeOrder()"><span>✓ Place Order & Confirm</span></button>
+      <div class="sec-note">🔒 256-bit SSL encrypted &nbsp;·&nbsp; PCI DSS compliant &nbsp;·&nbsp; 100% secure</div>
+      <p style="font-size:9px;color:#bbb;text-align:center;margin-top:12px;letter-spacing:1px;line-height:2">By placing your order you agree to our Terms of Service. Your payment info is never stored on our servers.</p>
+    </div>
+  </div>
+
+  <!-- ORDER SUMMARY -->
+  <div class="ck-summary">
+    <div class="ck-sum-head">Order Summary</div>
+    <div class="ck-items" id="ck-items-list"></div>
+    <div class="ck-totals">
+      <div class="ck-row"><span>Subtotal</span><span id="ck-sub">₹0</span></div>
+      <div class="ck-row"><span>Eco Delivery</span><span style="color:var(--sage)">FREE 🌿</span></div>
+      <div class="ck-row"><span>GST (18%)</span><span id="ck-gst">₹0</span></div>
+      <div class="ck-total-row"><span>Total</span><strong id="ck-total">₹0</strong></div>
+    </div>
+    <div class="eco-note">
+      🌿 100% compostable packaging<br>
+      🌳 1 tree planted with this order<br>
+      📦 Expected delivery: 3–5 eco-conscious days<br>
+      ♻️ Returns accepted within 30 days
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-screen" id="success">
+  <div class="success-icon">🌿</div>
+  <div class="success-title">Order Placed!</div>
+  <div class="success-sub">Thank you for choosing the earth. Your eco-package is being lovingly prepared. 1 tree will be planted in your name. 🌳</div>
+  <div style="margin-top:16px;font-size:11px;letter-spacing:2px;color:rgba(245,237,216,.45)">ORDER #TB-<span id="order-num"></span></div>
+  <div style="margin-top:36px;display:flex;gap:16px">
+    <a href="index.html" class="btn-clay" style="background:var(--clay);color:var(--deep);padding:14px 32px;font-family:'Josefin Sans';font-size:9px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;display:inline-block;cursor:pointer">Back to Home</a>
+    <a href="shop.html" style="background:transparent;color:var(--cream);border:1px solid rgba(245,237,216,.28);padding:14px 32px;font-family:'Josefin Sans';font-size:9px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;display:inline-block;cursor:pointer">Continue Shopping</a>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script>
+function selPM(el, method) {
+  document.querySelectorAll('.pm-opt').forEach(e => e.classList.remove('sel'));
+  el.classList.add('sel');
+  el.querySelector('input').checked = true;
+  document.getElementById('card-form').style.display = method === 'card' ? 'block' : 'none';
+  document.getElementById('upi-form').style.display = method === 'upi' ? 'block' : 'none';
+  document.getElementById('nb-form').style.display = method === 'nb' ? 'block' : 'none';
+  document.getElementById('cod-note').style.display = method === 'cod' ? 'block' : 'none';
+}
+
+function fmtCard(inp) { let v = inp.value.replace(/\D/g, '').substring(0, 16); inp.value = v.replace(/(\d{4})(?=\d)/g, '$1  '); }
+
+function renderSummary() {
+  const list = document.getElementById('ck-items-list');
+  if (!cart.length) { list.innerHTML = '<p style="text-align:center;padding:30px;color:#bbb;font-size:11px">Your cart is empty.<br><a href="shop.html" style="color:var(--sage)">Shop now →</a></p>'; return; }
+  let html = ''; let sub = 0;
+  cart.forEach(item => {
+    sub += item.price * item.qty;
+    html += `<div class="ck-item">
+      <div class="ck-item-thumb">${item.img ? `<img src="${item.img}" alt="${item.name}" onerror="this.outerHTML='<div style=display:flex;align-items:center;justify-content:center;width:64px;height:64px;font-size:22px>${item.emoji}</div>'">` : `<div style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;font-size:22px">${item.emoji}</div>`}</div>
+      <div class="ck-item-info">
+        <div class="ck-item-name">${item.name}</div>
+        <div class="ck-item-qty">Qty: ${item.qty}</div>
+      </div>
+      <div class="ck-item-price">₹${(item.price * item.qty).toLocaleString()}</div>
+    </div>`;
+  });
+  list.innerHTML = html;
+  const gst = Math.round(sub * 0.18);
+  const total = sub + gst;
+  document.getElementById('ck-sub').textContent = '₹' + sub.toLocaleString();
+  document.getElementById('ck-gst').textContent = '₹' + gst.toLocaleString();
+  document.getElementById('ck-total').textContent = '₹' + total.toLocaleString();
+}
+
+function placeOrder() {
+  const fname = document.getElementById('fname').value;
+  const addr = document.getElementById('addr').value;
+  if (!fname || !addr) { alert('Please fill in your delivery details first.'); return; }
+  if (!cart.length) { alert('Your cart is empty!'); return; }
+  const orderNum = Math.floor(Math.random() * 90000) + 10000;
+  document.getElementById('order-num').textContent = orderNum;
+  cart = []; saveCart(); updateCartBadges();
+  document.getElementById('success').classList.add('open');
+}
+
+initCursor();
+renderSummary();
+window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('scrolled', scrollY > 60));
+</script>
+</body>
+</html>
